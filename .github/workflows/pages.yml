@@ -47,6 +47,8 @@ jobs:
       - name: Configure GitHub Pages
         if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v5
+      - name: Install WebP image encoder
+        run: python3 -m pip install --only-binary=:all: Pillow==13.0.0
       - name: Build all pages
         env:
           SITE_URL: ${{ vars.SITE_URL }}

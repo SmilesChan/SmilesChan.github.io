@@ -10,6 +10,7 @@ class ContentUpdates(unittest.TestCase):
         cls.temporary=tempfile.TemporaryDirectory(prefix='wentao-content-test-')
         cls.folder=Path(cls.temporary.name)
         shutil.copy2(ROOT/'build.py',cls.folder/'build.py')
+        shutil.copytree(ROOT/'scripts',cls.folder/'scripts')
         shutil.copytree(ROOT/'content',cls.folder/'content')
         shutil.copytree(ROOT/'static',cls.folder/'static')
         cls.original=(cls.folder/'content/site.json').read_text(encoding='utf-8')

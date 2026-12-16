@@ -53,7 +53,24 @@
   const dialog = document.querySelector('#site-search');
   const query = document.querySelector('#search-query');
   const results = document.querySelector('#search-results');
+  let searchScript;
+  function openSearch() {
+    dialog.showModal();
+    query.focus();
+    if (window.SITE_SEARCH || searchScript) return;
+    results.textContent = 'Loading search…';
+    searchScript = document.createElement('script');
+    searchScript.src = root + 'assets/search-data.js';
+    searchScript.onload = renderResults;
+    searchScript.onerror = () => {
+      searchScript.remove();
+      searchScript = null;
+      results.textContent = 'Search could not load. Reopen search to retry.';
+    };
+    document.head.append(searchScript);
+  }
   function renderResults() {
+    if (!window.SITE_SEARCH) return;
     const terms = query.value.trim().toLocaleLowerCase().split(/\s+/).filter(Boolean);
     results.replaceChildren();
     if (!terms.length) return;
@@ -72,11 +89,11 @@
     }
     if (!found.length) { const p = document.createElement('p'); p.textContent = 'No matches. Try a broader search term.'; results.append(p); }
   }
-  document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', () => {dialog.showModal(); query.focus();}));
+  document.querySelectorAll('[data-open-search]').forEach(b => b.addEventListener('click', openSearch));
   document.querySelector('[data-close-search]')?.addEventListener('click', () => dialog.close());
   dialog?.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });
   query?.addEventListener('input', renderResults);
-  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); dialog.showModal(); query.focus(); } });
+  document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openSearch(); } });
   const filterSearch = document.querySelector('[data-filter-search]');
   const year = document.querySelector('[data-filter-year]');
   const type = document.querySelector('[data-filter-type]');

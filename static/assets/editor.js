@@ -96,6 +96,10 @@
     if(!selected){note('请先点击右侧的链接或图片。');return;}
     const val=$('#selected-url').value.trim();
     if(!val||/^(?:javascript|vbscript|data):/i.test(val)){note('请输入有效的网址或相对路径。');return;}
+    // A generated source would otherwise override the editor's new image URL.
+    if(selected.tagName==='IMG' && selected.getAttribute('src')!==val) {
+      selected.closest('picture.responsive')?.replaceWith(selected);
+    }
     selected.setAttribute(selected.tagName==='IMG'?'src':'href',val);dirty=true;note('地址已更新。下载时会保留相对路径。');
   });
   function download(name,blob) {

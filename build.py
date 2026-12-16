@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build GitHub Pages with Python 3.9+ and the standard library only.
+"""Build GitHub Pages with Python 3.9+ (install Pillow for optimized images).
 
 Edit content/ and static/assets/. Actions rebuilds and publishes public/.
 Generated pages are not the canonical source.
@@ -8,6 +8,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 import hashlib, html, json, os, posixpath, re, shutil, tempfile, xml.etree.ElementTree as ET
 from urllib.parse import urlsplit
+from scripts.responsive_images import ImagePreviews
 
 ROOT = Path(__file__).resolve().parent
 CONTENT = ROOT / 'content'
@@ -18,6 +19,8 @@ SETTINGS = json.loads((CONTENT / 'settings.json').read_text(encoding='utf-8'))
 SITE_BASE = (os.environ.get('SITE_URL') or SETTINGS['site_url']).rstrip('/')
 VISITS_VERSION = hashlib.sha256((STATIC / 'assets/visits.js').read_bytes()).hexdigest()[:12]
 CSS_VERSION = hashlib.sha256((STATIC / 'assets/site.css').read_bytes()).hexdigest()[:12]
+SITE_JS_VERSION = hashlib.sha256((STATIC / 'assets/site.js').read_bytes()).hexdigest()[:12]
+THEME_JS = (STATIC / 'assets/theme.js').read_text(encoding='utf-8').strip()
 PROFILE = SITE['profile']
 RECORDS = SITE['records']
 BY_PATH = {r['path']: r for r in RECORDS}
@@ -87,6 +90,7 @@ def shell(path, title, body, mainclass='', description=None):
     root=posixpath.relpath('.',posixpath.dirname(page_file(path)) or '.')+'/'
     desc=description or 'Wentao Chen, Associate Professor at Beijing Institute of Technology. Micro/nanoscale thermal transport, interfacial heat transfer, and molecular dynamics.'
     css=link('/assets/site.css',path)+'?v='+CSS_VERSION
+    portrait = esc(link(PROFILE['portrait'],path))
     return f'''<!doctype html>
 <html lang="en" data-root="{root}">
 <head>
@@ -103,10 +107,10 @@ def shell(path, title, body, mainclass='', description=None):
   <link rel="canonical" href="{esc(SITE_BASE + path)}">
   <title>{esc(title)}{' | Wentao Chen' if title != 'Wentao Chen' else ''}</title>
   <link rel="icon" href="{esc(link('/assets/favicon.svg',path))}" type="image/svg+xml">
+  {'<link rel="preload" as="image" fetchpriority="high" href="'+portrait+'">' if path=='/' else ''}
   <link rel="stylesheet" href="{esc(css)}">
-  <script src="{esc(link('/assets/theme.js',path))}"></script>
-  <script defer src="{esc(link('/assets/search-data.js',path))}"></script>
-  <script defer src="{esc(link('/assets/site.js',path))}"></script>
+  <script>{THEME_JS}</script>
+  <script defer src="{esc(link('/assets/site.js',path))}?v={SITE_JS_VERSION}"></script>
   <script defer src="{esc(link('/assets/visits.js',path))}?v={VISITS_VERSION}"></script>
 </head>
 <body>
@@ -122,6 +126,7 @@ def shell(path, title, body, mainclass='', description=None):
 
 def write_page(path,title,body,mainclass='',description=None):
     dest=DIST/page_file(path);dest.parent.mkdir(parents=True,exist_ok=True)
+    body=previews.render(body)
     dest.write_text(shell(path,title,resolve_fragment(body,path),mainclass,description),encoding='utf-8')
 
 def item_links(item):
@@ -148,7 +153,7 @@ def listing_card(item, number=None, image=False):
     meta=(item['activity_details']['date'] if item['kind']=='activities'
           else item.get('fields',{}).get('Date') or item.get('metadata') or year)
     authors=render_authors(item)
-    cover=f'<a class="item-image" tabindex="-1" aria-hidden="true" href="{esc(item["path"])}"><img src="{esc(item["image"])}" alt="" loading="lazy"></a>' if image and item.get('image') else ''
+    cover=f'<a class="item-image" tabindex="-1" aria-hidden="true" href="{esc(item["path"])}"><img class="listing-preview" src="{esc(item["image"])}" alt="" loading="lazy"></a>' if image and item.get('image') else ''
     num=f'<span class="item-number">{number:02d}</span>' if number else ''
     summary=item.get('summary','')
     if item['kind']=='publication' and not item.get('featured'):summary=journal
@@ -423,13 +428,14 @@ def generate():
     print(f'Built {len(list(DIST.rglob("*.html")))} HTML pages. Open public/index.html.')
 
 def build():
-    global DIST
+    global DIST, previews
     validate_content()
     destination=ROOT/'public'
     try:
         with tempfile.TemporaryDirectory(prefix='.build-',dir=ROOT) as temporary:
             DIST=Path(temporary)/'public'
             shutil.copytree(STATIC,DIST)
+            previews=ImagePreviews(DIST,link)
             generate()
             if destination.exists():shutil.rmtree(destination)
             DIST.replace(destination)

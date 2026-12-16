@@ -21,6 +21,8 @@
 | 图片文件 | `static/assets/` |
 | 正式域名、统计接口地址 | `content/settings.json` |
 
+上传图片时照常放入 `static/assets/`，Gallery 的链接和图片地址都填写原图路径。发布时会根据展示位置自动生成多种尺寸的 WebP 预览，浏览器按屏幕选取。点击 Gallery 照片仍打开原图。预览只生成在 `public/assets/previews/`，无需手动维护。
+
 记录的 `title` 自动同步到首页、归档列表、详情页标题和搜索。项目基金链接编辑 `fund_details`；活动 Date/Event/Location 编辑 `activity_details`。完整正文仍在对应 `body.html`，新增条目应同时增加记录和正文。首页显示数量与顺序由 `home_limits`、`home_lists` 控制。
 
 活动的 `activity_details.url` 为可选项：填写后 Event 显示为链接，未填写则显示文字。若标题包含需要斜体的期刊名，可在该记录的 `title_italics` 数组中填写准确名称；首页、归档和详情页标题及活动 Event 会自动使用斜体，`title` 本身保留纯文字。
@@ -45,7 +47,7 @@
 
 ## 本地重建与检查
 
-Python 3.9 及以上即可生成网页，零第三方 Python 依赖。Node.js 22.13+ 用于统计适配器测试，Actions 中使用 Node 24。
+Python 3.9 及以上即可预览内容。要生成与线上一致的图片预览，请使用 Python 3.12 并先运行 `python3 -m pip install Pillow==13.0.0`；未安装 Pillow 时本地预览使用原图。Node.js 22.13+ 用于统计适配器测试，Actions 中使用 Node 24。
 
 ```sh
 python3 build.py
