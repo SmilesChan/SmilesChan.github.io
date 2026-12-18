@@ -276,7 +276,8 @@ def homepage():
 
 def archive_page(path,title,kind,typ=None):
     items=[x for x in RECORDS if x['kind']==kind and (not typ or x.get('fields',{}).get('Type')==typ)]
-    items.sort(key=lambda x:x.get('date',''),reverse=True)
+    # For year-only citations, allow a separate ordering date without inventing a publication day.
+    items.sort(key=lambda x:x.get('sort_date',x.get('date','')),reverse=True)
     years=sorted({i.get('date','')[:4] for i in items},reverse=True)
     options=''.join(f'<option value="{esc(x)}">{esc(x)}</option>' for x in years)
     types=sorted({i.get('fields',{}).get('Type','') for i in items}-{''})

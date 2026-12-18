@@ -143,6 +143,13 @@
     ],
     "featured": [
       {
+        "path": "/publication/thermal-transport-across-weakly-interacting-interfaces/",
+        "title": "Theoretical and computational advances in thermal transport across weakly interacting interfaces",
+        "summary": "Chinese Journal of Semiconductors, 2026",
+        "authors": "Wentao Chen, Xuanrong Li, Lu Yang, Kai Ren, Gang Zhang",
+        "image": "/assets/publications/cjos-2026-076.webp"
+      },
+      {
         "path": "/publication/weak-solidliquid-interaction-enhances-thermal-energy-transport-across-a-nanogap/",
         "title": "Weak solid–liquid interaction enhances thermal energy transport across a nanogap",
         "summary": "Applied Thermal Engineering, 302 (2026) 131901",
@@ -458,6 +465,35 @@
         "url": "https://small.polito.it/",
         "location": "Multi-Scale Modeling Lab, Polytechnic University of Turin"
       }
+    },
+    {
+      "path": "/publication/thermal-transport-across-weakly-interacting-interfaces/",
+      "kind": "publication",
+      "title": "Theoretical and computational advances in thermal transport across weakly interacting interfaces",
+      "summary": "Chinese Journal of Semiconductors, 2026",
+      "authors": [
+        "Wentao Chen",
+        "Xuanrong Li",
+        "Lu Yang",
+        "Kai Ren",
+        "Gang Zhang"
+      ],
+      "date": "2026",
+      "sort_date": "2026-12-18",
+      "metadata": "Wentao Chen, Xuanrong Li, Lu Yang, Kai Ren, Gang Zhang · 2026",
+      "fields": {
+        "Type": "Journal article",
+        "Publication": "Chinese Journal of Semiconductors"
+      },
+      "image": "/assets/publications/cjos-2026-076.webp",
+      "links": [
+        {
+          "label": "DOI",
+          "url": "https://www.cjos.ac.cn/article/doi/10.3724/cjos.2026.076"
+        }
+      ],
+      "search_text": "",
+      "featured": true
     },
     {
       "path": "/publication/weak-solidliquid-interaction-enhances-thermal-energy-transport-across-a-nanogap/",
@@ -1892,6 +1928,12 @@
       "title": "Quasi-Casimir coupling induced phonon heat transfer across a vacuum gap",
       "body_file": "pages/publication/quasi-casimir-coupling-induced-phonon-heat-transfer-across-a-vacuum-gap/body.html",
       "original_url": "https://wentaochen.netlify.app/publication/quasi-casimir-coupling-induced-phonon-heat-transfer-across-a-vacuum-gap/"
+    },
+    {
+      "path": "/publication/thermal-transport-across-weakly-interacting-interfaces/",
+      "title": "Theoretical and computational advances in thermal transport across weakly interacting interfaces",
+      "body_file": "pages/publication/thermal-transport-across-weakly-interacting-interfaces/body.html",
+      "original_url": "https://wentaochen.cn/publication/thermal-transport-across-weakly-interacting-interfaces/"
     },
     {
       "path": "/publication/weak-solidliquid-interaction-enhances-thermal-energy-transport-across-a-nanogap/",
