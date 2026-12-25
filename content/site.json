@@ -259,6 +259,13 @@
         "image": "/assets/activities/tysp-kick-off-2026.jpg"
       },
       {
+        "path": "/activities/ijsme-2026/",
+        "title": "2026 International Joint Seminar on Materials Engineering",
+        "summary": "Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology",
+        "authors": "Oct 28, 2026",
+        "image": "/assets/activities/ijsme-2026.webp"
+      },
+      {
         "path": "/activities/cep-kick-off/",
         "title": "China International Talent Exchange Foundation CEP Program Kick-off Meeting",
         "summary": "Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology",
@@ -343,6 +350,26 @@
         "date": "Nov 4, 2026",
         "event": "2026 Talented Young Scientist Program Kick-off Meeting",
         "url": "https://mp.weixin.qq.com/s/CV1MCB6OfFHb786JQwbPdg",
+        "location": "Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology"
+      }
+    },
+    {
+      "path": "/activities/ijsme-2026/",
+      "kind": "activities",
+      "title": "2026 International Joint Seminar on Materials Engineering",
+      "summary": "Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology",
+      "authors": [],
+      "date": "2026-10-28",
+      "metadata": "",
+      "fields": {},
+      "image": "/assets/activities/ijsme-2026.webp",
+      "links": [],
+      "search_text": "On October 28, the 2026 International Joint Seminar on Materials Engineering was held at the Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology, Jiaxing. The seminar featured 17 presentations covering a range of research topics, including photovoltaics and energy materials, interfacial thermal transport, thermal management, functional composite materials, and battery materials. Three international interns and young Chinese researchers presented their research progress and exchanged insights into their research methodologies and findings, fostering mutual understanding and strengthening friendships through academic exchange.",
+      "featured": false,
+      "activity_details": {
+        "date": "Oct 28, 2026",
+        "event": "2026 International Joint Seminar on Materials Engineering",
+        "url": "",
         "location": "Yangtze Delta Region Academy in Jiaxing, Beijing Institute of Technology"
       }
     },
@@ -2114,6 +2141,12 @@
       "title": "2026 Talented Young Scientist Program Kick-off Meeting",
       "body_file": "pages/activities/tysp-kick-off/body.html",
       "original_url": "https://wentaochen.cn/activities/tysp-kick-off/"
+    },
+    {
+      "path": "/activities/ijsme-2026/",
+      "title": "2026 International Joint Seminar on Materials Engineering",
+      "body_file": "pages/activities/ijsme-2026/body.html",
+      "original_url": "https://wentaochen.cn/activities/ijsme-2026/"
     },
     {
       "path": "/activities/tfm-editorial-board-2026/",
